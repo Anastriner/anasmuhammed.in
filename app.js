@@ -39,6 +39,15 @@
     }
   });
 
+  // ---- phones: name on the first screen, and a WhatsApp button that stays in the top bar ----
+  if (isMobile) C.sections[0].in = 0;
+  const wa = C.sections.flatMap(s => s.links || []).find(l => l.label === "WhatsApp");
+  if (wa) {
+    const a = document.createElement("a");
+    a.className = "wa"; a.href = wa.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "WhatsApp";
+    document.querySelector(".topbar").appendChild(a);
+  }
+
   // ---- scroll length: ~ 1 viewport per 2.2 s of film ----
   const DUR = C.film.duration;
   const setHeight = () => { scroller.style.height = `${Math.round(DUR / 2.2 * 100 + 100)}vh`; };
