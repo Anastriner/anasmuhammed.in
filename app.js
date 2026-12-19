@@ -13,12 +13,14 @@
   const src = isMobile ? C.film.mobile : C.film.desktop;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  // ---- build panels from config ----
+  // ---- build panels from config (replaces the static copy in index.html, see build.mjs) ----
+  overlays.textContent = "";
   C.sections.forEach(s => {
     const el = document.createElement("section");
     el.className = `panel ${s.side} ${s.id}`;
     el.id = s.id;
-    let html = `<div class="kicker">${esc(s.kicker)}</div><h2>${esc(s.title)}</h2>`;
+    const h = s.id === "intro" ? "h1" : "h2";
+    let html = `<div class="kicker">${esc(s.kicker)}</div><${h}>${esc(s.title)}</${h}>`;
     if (s.body) html += `<p>${esc(s.body)}</p>`;
     if (s.stats) html += `<div class="stats">${s.stats.map(x => `<div class="stat"><b>${esc(x.value)}</b><span>${esc(x.label)}</span></div>`).join("")}</div>`;
     if (s.items) html += `<ul class="list">${s.items.map(x => x.url

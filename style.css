@@ -42,9 +42,9 @@ a { color: inherit; }
 .panel.show { opacity: 1; visibility: visible; transform: translateY(-50%); pointer-events: auto; transition: opacity .7s ease, transform .7s ease; }
 .kicker { font-size: 12px; letter-spacing: .24em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
 .kicker::before { content: ""; width: 28px; height: 1px; background: var(--amber); }
-.panel h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 16px; text-wrap: balance; }
+.panel h1, .panel h2 { font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 4.2vw, 60px); line-height: 1.05; letter-spacing: -.01em; margin-bottom: 16px; text-wrap: balance; }
 .panel p { color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 38ch; }
-.panel.intro h2 { font-size: clamp(40px, 6vw, 88px); }
+.panel.intro h1 { font-size: clamp(40px, 6vw, 88px); }
 
 .stats { display: flex; gap: 28px; margin-top: 26px; }
 .stat b { display: block; font-family: var(--serif); font-weight: 500; font-size: 34px; color: var(--amber); }
@@ -83,8 +83,8 @@ a { color: inherit; }
   .panel, .panel.left, .panel.right { left: 16px; right: 16px; width: auto; top: auto; bottom: 56px; transform: translateY(24px); }
   .panel.show { transform: none; }
   .panel::before { inset: -120px -16px -56px; background: linear-gradient(transparent, rgba(0,0,0,.85) 45%); }
-  .panel h2 { font-size: 34px; }
-  .panel.intro h2 { font-size: 44px; }
+  .panel h1, .panel h2 { font-size: 34px; }
+  .panel.intro h1 { font-size: 44px; }
   .panel p { font-size: 15px; }
   .stats { gap: 20px; } .stat b { font-size: 26px; }
   .list a, .list div { padding: 11px 0; }
